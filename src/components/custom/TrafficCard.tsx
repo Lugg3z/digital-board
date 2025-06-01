@@ -45,7 +45,7 @@ export default function TrafficCard({ className }: TrafficCardProps) {
     const container = containerRef.current;
     if (!container) return;
 
-    let scrollSpeed = 0.3;
+    const scrollSpeed = 0.3;
     let rafId: number;
 
     const scroll = () => {

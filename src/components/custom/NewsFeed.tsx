@@ -5,7 +5,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { newsApiCall, NewsItem } from "../server-action/news-api-call";
 import { formatDistanceToNow } from "date-fns";
 import { de } from 'date-fns/locale';
-import { Separator } from "@radix-ui/react-separator";
 
 
 type NewsCardProps = {
@@ -48,7 +47,7 @@ export default function NewsCard({ className }: NewsCardProps) {
         const container = containerRef.current;
         if (!container) return;
 
-        let scrollSpeed = 0.4;
+        const scrollSpeed = 0.4;
         let rafId: number;
 
         const scroll = () => {

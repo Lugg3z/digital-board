@@ -33,7 +33,7 @@ export const trafficApiCall = async (): Promise<TrafficMessage[]> => {
       const direction = parts[1]?.trim() ?? "";
       const location = parts[2]?.trim() ?? "";
       const reasonAndDuration = parts.slice(3).join(",").trim();
-      
+
       const [reasonPart, durationPart] = reasonAndDuration.split("Voraussichtliche Dauer:");
       const reason = reasonPart?.trim().replace(/,\s*$/, "") ?? "";
       const duration = durationPart?.trim() ?? "";
@@ -51,7 +51,11 @@ export const trafficApiCall = async (): Promise<TrafficMessage[]> => {
     });
 
     return messages;
-  } catch (error: any) {
-    throw new Error("Error fetching data: " + error.message);
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      throw new Error("Error fetching data: " + error.message);
+    } else {
+      throw new Error("Unknown error while fetching traffic data.");
+    }
   }
 };

@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEffect, useRef, useState } from "react";
-import { sbahnApiCall } from "../server-action/sbahn-api-call";
+import { Arrival, sbahnApiCall } from "../server-action/sbahn-api-call";
 
 type SBahnCardProps = {
     stopid: string;
@@ -12,13 +12,6 @@ type SBahnCardProps = {
     fallBackPlatform?: string;
     filter?: string;
     duration: number;
-};
-
-type Arrival = {
-    provenance: string | null;
-    when: string;          // ISO date string
-    delay: number | null;  // delay in seconds (possibly null)
-    platform: string | null;
 };
 
 export function SBahnCard({
@@ -37,8 +30,6 @@ export function SBahnCard({
     const scrollPositionRef = useRef(0);
 
     useEffect(() => {
-        let intervalId: NodeJS.Timeout;
-
         async function fetchData() {
             try {
                 const data = await sbahnApiCall(stopid, duration);
@@ -50,7 +41,7 @@ export function SBahnCard({
         }
 
         fetchData();
-        intervalId = setInterval(fetchData, 30000);
+        const intervalId = setInterval(fetchData, 30000);
 
         return () => clearInterval(intervalId);
     }, [stopid]);
@@ -59,7 +50,7 @@ export function SBahnCard({
         const container = containerRef.current;
         if (!container) return;
 
-        let scrollSpeed = 0.6;
+        const scrollSpeed = 0.6;
         let rafId: number;
 
         const scroll = () => {
@@ -132,12 +123,16 @@ export function SBahnCard({
                             <h3 className="text-3xl mb-2">{destination}</h3>
                             <ul className="space-y-1 text-base">
                                 {arrivals.slice(0, count).map((arrival, idx2) => {
+                                    if(arrival.when === undefined){
+                                        arrival.when = "no Data"
+                                    }
+                                    if(arrival.delay === undefined){
+                                        arrival.delay = -5
+                                    }
                                     const arrivalTime = new Date(arrival.when).toLocaleTimeString("de-AT", {
                                         hour: "2-digit",
                                         minute: "2-digit",
                                     });
-                                    const now = Date.now();
-                                    //const countdown = Math.max(0, Math.round((arrivalTime - now) / 60000));
                                     const delayMin = arrival.delay !== null ? Math.round(arrival.delay / 60) : 0;
                                     const platform = arrival.platform ?? "-";
 
