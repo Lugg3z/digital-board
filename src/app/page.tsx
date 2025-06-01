@@ -5,6 +5,7 @@ import NewsFeed from "@/components/custom/NewsFeed";
 import { SBahnCard } from "@/components/custom/SBahnCard";
 import TrafficCard from "@/components/custom/TrafficCard";
 import { UbahnCard } from "@/components/custom/UbahnCard";
+import UserNachricht from "@/components/custom/UserNachricht";
 import WeatherCard from "@/components/custom/WeatherCard";
 import { Separator } from "@/components/ui/separator";
 
@@ -21,6 +22,7 @@ export default function Home() {
         <UbahnCard rbl="4409" count={5} fallBackName="Hietzing U4" fallBackRichtung="HEILIGENSTADT" className="row-span-4 col-span-2" />
         <TrafficCard className="row-span-9 col-span-5"/>
         <SBahnCard stopid="1291502" duration={30} fallBackName="Penzing S-Bahn" filter="" className="row-span-6 col-span-3"/>
+        <UserNachricht className="row-span-5 col-span-4"/>
         <div className="row-span-3 col-span-12 flex flex-col">
           <Separator className="mb-2 -mt-2" />
           <NewsFeed className="flex-1" />
