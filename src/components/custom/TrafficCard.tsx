@@ -4,10 +4,13 @@ import React, { useEffect, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { trafficApiCall, TrafficMessage } from "../server-action/traffic-api-call";
 
-type TrafficCardProps =
-  {
-    className?: string;
-  };
+type TrafficCardProps = {
+  className?: string;
+};
+
+type GroupedMessages = {
+  [road: string]: TrafficMessage[];
+};
 
 export default function TrafficCard({ className }: TrafficCardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -45,7 +48,7 @@ export default function TrafficCard({ className }: TrafficCardProps) {
     const container = containerRef.current;
     if (!container) return;
 
-    const scrollSpeed = 0.3;
+    const scrollSpeed = 0.6;
     let rafId: number;
 
     const scroll = () => {
@@ -67,42 +70,53 @@ export default function TrafficCard({ className }: TrafficCardProps) {
     return () => cancelAnimationFrame(rafId);
   }, [messages]);
 
-  if (loading) return <div className={`${className} h-full flex justify-center text-4xl`}><p>Lade Verkehrsmeldungen...</p></div>;
+  if (loading) {
+    return (
+      <div className={`${className} h-full flex justify-center text-4xl`}>
+        <p>Lade Verkehrsmeldungen...</p>
+      </div>
+    );
+  }
 
-  const displayItems = [...messages, ...messages];
+  // Group messages by 'road'
+  const groupedMessages: GroupedMessages = messages.reduce((acc, msg) => {
+    if (!acc[msg.road]) acc[msg.road] = [];
+    acc[msg.road].push(msg);
+    return acc;
+  }, {} as GroupedMessages);
 
   return (
     <div ref={containerRef} className={`${className} overflow-y-scroll h-full no-scrollbar`}>
       <div className="flex flex-col gap-3">
-        {displayItems.map((msg, index) => (
-          <Card className="w-full" key={index}>
-            <CardContent className="text-muted-foreground">
-              <h2 className="text-4xl font-bold text-foreground">{msg.road}</h2>
-
-              <p className="text-2xl mb-2">
-                {new Date(msg.updated).toLocaleString("de-AT")}
-              </p>
-
-              <div className="text-2xl mb-1">
-                <strong>Richtung:</strong> <span>{msg.direction}</span>
-              </div>
-
-              <div className="text-2xl mb-1">
-                <strong>Ort:</strong> {msg.location}
-              </div>
-
-              <div className="text-2xl mb-1">
-                <strong>Grund:</strong> {msg.reason}
-              </div>
-
-              {msg.duration && (
-                <div className="text-2xl">
-                  <strong>Dauer:</strong> {msg.duration}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        ))}
+        <>
+          {[...Array(2)].flatMap((_, repeatIndex) =>
+            Object.entries(groupedMessages).map(([road, roadMessages], index) => (
+              <Card className="w-full" key={`${repeatIndex}-${index}`}>
+                <CardContent className="text-muted-foreground">
+                  <h2 className="text-4xl font-bold text-foreground mb-4">{road}</h2>
+                  {roadMessages.map((msg, idx) => (
+                    <div key={idx} className="mb-4 border-b pb-4 last:border-b-0 last:pb-0">
+                      <div className="text-2xl mb-1">
+                        <strong>Richtung:</strong> <span>{msg.direction}</span>
+                      </div>
+                      <div className="text-2xl mb-1">
+                        <strong>Ort:</strong> {msg.location}
+                      </div>
+                      <div className="text-2xl mb-1">
+                        <strong>Grund:</strong> {msg.reason}
+                      </div>
+                      {msg.duration && (
+                        <div className="text-2xl">
+                          <strong>Dauer:</strong> {msg.duration}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            ))
+          )}
+        </>
       </div>
     </div>
   );
