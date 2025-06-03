@@ -141,29 +141,4 @@ html {
     scrollbar-width: none;
     /* Firefox */
   }
-
-  .scroll-wrapper {
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .scroll-track {
-    display: inline-flex;
-    height: 100%;
-    width: max-content;
-    animation-name: scroll-left;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
-
-  @keyframes scroll-left {
-    0% {
-      transform: translateX(0%);
-    }
-
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
 }

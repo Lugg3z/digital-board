@@ -11,10 +11,9 @@ type NewsCardProps = {
 };
 
 export default function NewsCard({ className }: NewsCardProps) {
-    const trackRef = useRef<HTMLDivElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
     const [news, setNews] = useState<NewsItem[]>([]);
     const [loading, setLoading] = useState(true);
-    const [duration, setDuration] = useState("60s");
 
     useEffect(() => {
         let isMounted = true;
@@ -33,22 +32,32 @@ export default function NewsCard({ className }: NewsCardProps) {
 
         fetchData();
         const intervalId = setInterval(fetchData, 10 * 60 * 1000);
-
         return () => {
             isMounted = false;
             clearInterval(intervalId);
         };
     }, []);
 
-    // Dynamische Dauer berechnen
     useEffect(() => {
-        if (trackRef.current) {
-            const totalWidth = trackRef.current.scrollWidth;
-            const speedPxPerSecond = 30;
-            const durationSeconds = totalWidth / 2 / speedPxPerSecond;
-            setDuration(`${durationSeconds}s`);
+    const container = containerRef.current;
+    if (!container) return;
+
+    const speedRatio = 0.005; // 0.1% des Viewports pro Schritt
+    const intervalTime = 30; // ms
+
+    const scroll = () => {
+        const dynamicStep = container.clientWidth * speedRatio;
+        container.scrollLeft += dynamicStep;
+
+        if (container.scrollLeft >= container.scrollWidth / 2) {
+            container.scrollLeft = 0;
         }
-    }, [news]);
+    };
+
+    const intervalId = setInterval(scroll, intervalTime);
+
+    return () => clearInterval(intervalId);
+}, [news]);
 
     if (loading) {
         return (
@@ -58,33 +67,30 @@ export default function NewsCard({ className }: NewsCardProps) {
         );
     }
 
-    const displayItems = [...news, ...news];
+    const displayItems = [...news, ...news]; // doppelt für Endlosschleife
 
     return (
-        <div className={`${className} w-full overflow-hidden`}>
-            <div className="scroll-wrapper">
-                <div
-                    ref={trackRef}
-                    className="scroll-track"
-                    style={{ animationDuration: duration }}
-                >
-                    {displayItems.map((item, index) => (
-                        <Card key={index} className="h-full mx-2">
-                            <CardContent className="pt-1 text-muted-foreground h-full">
-                                <p className="text-2xl -mt-2">
-                                    {formatDistanceToNow(new Date(item.pubDate), {
-                                        addSuffix: true,
-                                        locale: de,
-                                    })}
-                                </p>
-                                <p className="text-3xl text-foreground whitespace-nowrap">
-                                    {item.title}
-                                </p>
-                                <p className="text-xl">{item.source}</p>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </div>
+        <div
+            ref={containerRef}
+            className={`${className} w-full overflow-x-auto whitespace-nowrap scroll-smooth no-scrollbar`}
+        >
+            <div className="flex flex-nowrap gap-3 h-[72%]">
+                {displayItems.map((item, index) => (
+                    <Card key={index}>
+                        <CardContent className="pt-1 text-muted-foreground">
+                            <p className="text-2xl">
+                                {formatDistanceToNow(new Date(item.pubDate), {
+                                    addSuffix: true,
+                                    locale: de,
+                                })}
+                            </p>
+                            <p className="text-3xl text-foreground whitespace-nowrap">
+                                {item.title}
+                            </p>
+                            <p className="text-xl">{item.source}</p>
+                        </CardContent>
+                    </Card>
+                ))}
             </div>
         </div>
     );
