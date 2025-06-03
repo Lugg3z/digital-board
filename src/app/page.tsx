@@ -3,7 +3,7 @@
 import { HeaderWithClock } from "@/components/custom/HeaderWithClock";
 import NewsFeed from "@/components/custom/NewsFeed";
 import { SBahnCard } from "@/components/custom/SBahnCard";
-import TrafficCard from "@/components/custom/TrafficCard";
+//import TrafficCard from "@/components/custom/TrafficCard";
 import { UbahnCard } from "@/components/custom/UbahnCard";
 import UserNachricht from "@/components/custom/UserNachricht";
 import WeatherCard from "@/components/custom/WeatherCard";
