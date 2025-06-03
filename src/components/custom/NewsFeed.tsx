@@ -11,9 +11,10 @@ type NewsCardProps = {
 };
 
 export default function NewsCard({ className }: NewsCardProps) {
-    const containerRef = useRef<HTMLDivElement>(null);
+    const trackRef = useRef<HTMLDivElement>(null);
     const [news, setNews] = useState<NewsItem[]>([]);
     const [loading, setLoading] = useState(true);
+    const [duration, setDuration] = useState("60s"); // fallback
 
     useEffect(() => {
         let isMounted = true;
@@ -32,6 +33,7 @@ export default function NewsCard({ className }: NewsCardProps) {
 
         fetchData();
         const intervalId = setInterval(fetchData, 10 * 60 * 1000);
+
         return () => {
             isMounted = false;
             clearInterval(intervalId);
@@ -39,25 +41,13 @@ export default function NewsCard({ className }: NewsCardProps) {
     }, []);
 
     useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const speedRatio = 0.005; // 0.1% des Viewports pro Schritt
-    const intervalTime = 30; // ms
-
-    const scroll = () => {
-        const dynamicStep = container.clientWidth * speedRatio;
-        container.scrollLeft += dynamicStep;
-
-        if (container.scrollLeft >= container.scrollWidth / 2) {
-            container.scrollLeft = 0;
+        if (trackRef.current) {
+            const width = trackRef.current.scrollWidth / 2; // halbe Breite (da dupliziert)
+            const speedPxPerSec = 30; // Ziel: 30px/sec Scrollgeschwindigkeit
+            const seconds = width / speedPxPerSec;
+            setDuration(`${seconds}s`);
         }
-    };
-
-    const intervalId = setInterval(scroll, intervalTime);
-
-    return () => clearInterval(intervalId);
-}, [news]);
+    }, [news]);
 
     if (loading) {
         return (
@@ -67,17 +57,18 @@ export default function NewsCard({ className }: NewsCardProps) {
         );
     }
 
-    const displayItems = [...news, ...news]; // doppelt für Endlosschleife
+    const displayItems = [...news, ...news]; // dupliziert für Endlos-Loop
 
     return (
-        <div
-            ref={containerRef}
-            className={`${className} w-full overflow-x-auto whitespace-nowrap scroll-smooth no-scrollbar`}
-        >
-            <div className="flex flex-nowrap gap-3 h-[72%]">
+        <div className={`${className} scroll-wrapper h-full`}>
+            <div
+                ref={trackRef}
+                className="scroll-track h-[65%] pt-1"
+                style={{ animationDuration: duration }}
+            >
                 {displayItems.map((item, index) => (
-                    <Card key={index}>
-                        <CardContent className="pt-1 text-muted-foreground">
+                    <Card key={index} className="mr-3">
+                        <CardContent className="pt-1 text-muted-foreground -mt-1">
                             <p className="text-2xl">
                                 {formatDistanceToNow(new Date(item.pubDate), {
                                     addSuffix: true,

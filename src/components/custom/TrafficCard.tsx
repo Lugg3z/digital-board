@@ -13,11 +13,10 @@ type GroupedMessages = {
 };
 
 export default function TrafficCard({ className }: TrafficCardProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const scrollPositionRef = useRef(0);
-
+  const trackRef = useRef<HTMLDivElement>(null);
   const [messages, setMessages] = useState<TrafficMessage[]>([]);
   const [loading, setLoading] = useState(true);
+  const [duration, setDuration] = useState("60s");
 
   useEffect(() => {
     let isMounted = true;
@@ -35,8 +34,7 @@ export default function TrafficCard({ className }: TrafficCardProps) {
     };
 
     fetchData();
-
-    const intervalId = setInterval(fetchData, 5 * 60 * 1000); // every 5 minutes
+    const intervalId = setInterval(fetchData, 5 * 60 * 1000);
 
     return () => {
       isMounted = false;
@@ -45,29 +43,12 @@ export default function TrafficCard({ className }: TrafficCardProps) {
   }, []);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const scrollSpeed = 0.6;
-    let rafId: number;
-
-    const scroll = () => {
-      if (!container) return;
-
-      scrollPositionRef.current += scrollSpeed;
-      container.scrollTop = Math.floor(scrollPositionRef.current);
-
-      if (scrollPositionRef.current >= container.scrollHeight / 2) {
-        scrollPositionRef.current = 0;
-        container.scrollTop = 0;
-      }
-
-      rafId = requestAnimationFrame(scroll);
-    };
-
-    rafId = requestAnimationFrame(scroll);
-
-    return () => cancelAnimationFrame(rafId);
+    if (trackRef.current) {
+      const height = trackRef.current.scrollHeight / 2;
+      const pxPerSec = 30; // z.B. 30px pro Sekunde scrollen
+      const seconds = height / pxPerSec;
+      setDuration(`${seconds}s`);
+    }
   }, [messages]);
 
   if (loading) {
@@ -78,45 +59,52 @@ export default function TrafficCard({ className }: TrafficCardProps) {
     );
   }
 
-  // Group messages by 'road'
   const groupedMessages: GroupedMessages = messages.reduce((acc, msg) => {
     if (!acc[msg.road]) acc[msg.road] = [];
     acc[msg.road].push(msg);
     return acc;
   }, {} as GroupedMessages);
 
-  return (
-    <div ref={containerRef} className={`${className} overflow-y-scroll h-full no-scrollbar`}>
-      <div className="flex flex-col gap-3">
-        <>
-          {[...Array(2)].flatMap((_, repeatIndex) =>
-            Object.entries(groupedMessages).map(([road, roadMessages], index) => (
-              <Card className="w-full" key={`${repeatIndex}-${index}`}>
-                <CardContent className="text-muted-foreground">
-                  <h2 className="text-4xl font-bold text-foreground mb-4">{road}</h2>
-                  {roadMessages.map((msg, idx) => (
-                    <div key={idx} className="mb-4 border-b pb-4 last:border-b-0 last:pb-0">
-                      <div className="text-2xl mb-1">
-                        <strong>Richtung:</strong> <span>{msg.direction}</span>
-                      </div>
-                      <div className="text-2xl mb-1">
-                        <strong>Ort:</strong> {msg.location}
-                      </div>
-                      <div className="text-2xl mb-1">
-                        <strong>Grund:</strong> {msg.reason}
-                      </div>
-                      {msg.duration && (
-                        <div className="text-2xl">
-                          <strong>Dauer:</strong> {msg.duration}
-                        </div>
-                      )}
+  const duplicatedContent = (
+    <>
+      {[...Array(2)].flatMap((_, repeatIndex) =>
+        Object.entries(groupedMessages).map(([road, roadMessages], index) => (
+          <Card className="w-full mb-3" key={`${repeatIndex}-${index}`}>
+            <CardContent className="text-muted-foreground">
+              <h2 className="text-4xl font-bold text-foreground mb-4">{road}</h2>
+              {roadMessages.map((msg, idx) => (
+                <div key={idx} className="mb-4 border-b pb-4 last:border-b-0 last:pb-0">
+                  <div className="text-2xl mb-1">
+                    <strong>Richtung:</strong> <span>{msg.direction}</span>
+                  </div>
+                  <div className="text-2xl mb-1">
+                    <strong>Ort:</strong> {msg.location}
+                  </div>
+                  <div className="text-2xl mb-1">
+                    <strong>Grund:</strong> {msg.reason}
+                  </div>
+                  {msg.duration && (
+                    <div className="text-2xl">
+                      <strong>Dauer:</strong> {msg.duration}
                     </div>
-                  ))}
-                </CardContent>
-              </Card>
-            ))
-          )}
-        </>
+                  )}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        ))
+      )}
+    </>
+  );
+
+  return (
+    <div className={`${className} vertical-scroll-wrapper`}>
+      <div
+        className="vertical-scroll-track"
+        ref={trackRef}
+        style={{ animationDuration: duration }}
+      >
+        {duplicatedContent}
       </div>
     </div>
   );

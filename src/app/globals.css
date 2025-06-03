@@ -141,4 +141,55 @@ html {
     scrollbar-width: none;
     /* Firefox */
   }
+
+  .scroll-wrapper {
+    overflow: hidden;
+    width: 100%;
+    will-change: transform;
+  }
+
+  .scroll-track {
+    display: inline-flex;
+    width: max-content;
+    animation-name: scroll-left;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  @keyframes scroll-left {
+    0% {
+      transform: translateX(0%);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .vertical-scroll-wrapper {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    will-change: transform;
+  }
+
+  .vertical-scroll-track {
+    display: flex;
+    flex-direction: column;
+    animation-name: scroll-up;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  @keyframes scroll-up {
+    0% {
+      transform: translateY(0%);
+    }
+
+    100% {
+      transform: translateY(-50%);
+    }
+  }
 }
