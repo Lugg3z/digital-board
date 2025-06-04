@@ -44,9 +44,10 @@ export default function TrafficCard({ className }: TrafficCardProps) {
 
   useEffect(() => {
     if (trackRef.current) {
-      const height = trackRef.current.scrollHeight / 2;
-      const pxPerSec = 30; // z.B. 30px pro Sekunde scrollen
-      const seconds = height / pxPerSec;
+      const vh = window.innerHeight;
+      const scrollHeight = trackRef.current.scrollHeight;
+      const vhPerSec = 12;
+      const seconds = scrollHeight / vh * vhPerSec;
       setDuration(`${seconds}s`);
     }
   }, [messages]);

@@ -42,9 +42,10 @@ export default function NewsCard({ className }: NewsCardProps) {
 
     useEffect(() => {
         if (trackRef.current) {
-            const width = trackRef.current.scrollWidth / 2; // halbe Breite (da dupliziert)
-            const speedPxPerSec = 30; // Ziel: 30px/sec Scrollgeschwindigkeit
-            const seconds = width / speedPxPerSec;
+            const vw = window.innerWidth;
+            const width = trackRef.current.scrollWidth / 2;
+            const vwPerSec = 70; // z.B. 1x Viewport-Breite pro Sekunde
+            const seconds = width / vw * vwPerSec;
             setDuration(`${seconds}s`);
         }
     }, [news]);

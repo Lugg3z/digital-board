@@ -192,4 +192,23 @@ html {
       transform: translateY(-50%);
     }
   }
+
+  .vertical-scroll-track-reset {
+    display: flex;
+    flex-direction: column;
+    animation-name: scroll-up-reset;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes scroll-up-reset {
+    0% {
+      transform: translateY(3%);
+    }
+
+    100% {
+      transform: translateY(-100%);
+    }
+  }
 }

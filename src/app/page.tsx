@@ -10,8 +10,6 @@ import WeatherCard from "@/components/custom/WeatherCard";
 import { Separator } from "@/components/ui/separator";
 
 export default function Home() {
-  //to do
-  //header sticky weird behaviour fixen
   return (
     <main className="h-screen w-screen flex flex-col">
       <HeaderWithClock className="h-[4vh]" />
