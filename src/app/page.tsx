@@ -1,12 +1,12 @@
 "use client"
 
-import { HeaderWithClock } from "@/components/custom/HeaderWithClock";
-import NewsFeed from "@/components/custom/NewsFeed";
-import { SBahnCard } from "@/components/custom/SBahnCard";
-import TrafficCard from "@/components/custom/TrafficCard";
-import { UbahnCard } from "@/components/custom/UbahnCard";
-import UserNachricht from "@/components/custom/UserNachricht";
-import WeatherCard from "@/components/custom/WeatherCard";
+import { HeaderWithClock } from "@/components/custom/header/HeaderWithClock";
+import NewsFeed from "@/components/custom/news/NewsFeed";
+import { SBahnCard } from "@/components/custom/sbahn/SBahnCard";
+import TrafficCard from "@/components/custom/traffic/TrafficCard";
+import { UbahnCard } from "@/components/custom/ubahn/UbahnCard";
+import UserNachricht from "@/components/custom/user-editable/UserNachricht";
+import WeatherCard from "@/components/custom/weather/WeatherCard";
 import { Separator } from "@/components/ui/separator";
 
 export default function Home() {
@@ -19,7 +19,7 @@ export default function Home() {
         <UbahnCard rbl="4428" count={5} fallBackName="Hietzing U4" fallBackRichtung="HÜTTELDORF" className="row-span-4 col-span-2" />
         <UbahnCard rbl="4409" count={5} fallBackName="Hietzing U4" fallBackRichtung="HEILIGENSTADT" className="row-span-4 col-span-2" />
         <TrafficCard className="row-span-9 col-span-5"/>
-        <SBahnCard stopid="1291502" duration={30} fallBackName="Penzing S-Bahn" filter="" className="row-span-6 col-span-3"/>
+        <SBahnCard stopid="1291502" duration={60} fallBackName="Penzing S-Bahn" filter="" className="row-span-6 col-span-3"/>
         <UserNachricht className="row-span-5 col-span-4"/>
         <div className="row-span-3 col-span-12 flex flex-col">
           <Separator className="mb-2 -mt-2" />

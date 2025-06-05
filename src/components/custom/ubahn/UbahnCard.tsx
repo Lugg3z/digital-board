@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEffect, useState } from "react";
-import { wlApiCall, Monitor } from "../server-action/wl-api-call";
+import { wlApiCall, Monitor } from "@/components/server-action/wl-api-call";
 import { mdiWheelchairAccessibility } from "@mdi/js";
 import Icon from "@mdi/react";
 
