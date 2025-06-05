@@ -6,8 +6,8 @@ import { trafficApiCall, TrafficMessage } from "@/components/server-action/traff
 import { RoadMessages } from "./RoadMessages";
 
 // Constants
-const SCROLL_SPEED = 12; // Viewport heights per second
-const REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
+const SCROLL_SPEED = 12;
+const REFRESH_INTERVAL = 5 * 60 * 1000;
 const DEFAULT_DURATION = "60s";
 
 interface TrafficCardProps {

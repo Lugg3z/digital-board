@@ -141,74 +141,78 @@ html {
     scrollbar-width: none;
     /* Firefox */
   }
-
+  /* Horizontal scroll optimization */
   .scroll-wrapper {
     overflow: hidden;
     width: 100%;
-    will-change: transform;
+    position: relative;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
   }
 
   .scroll-track {
     display: inline-flex;
     width: max-content;
-    animation-name: scroll-left;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+    transform: translateZ(0);
     will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+    animation: scroll-left 60s linear infinite;
+    animation-play-state: running;
   }
 
   @keyframes scroll-left {
     0% {
-      transform: translateX(0%);
+      transform: translate3d(0, 0, 0);
     }
-
     100% {
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
     }
   }
 
+  /* Vertical scroll optimization */
   .vertical-scroll-wrapper {
+    position: relative;
     height: 100%;
     overflow: hidden;
-    position: relative;
-    will-change: transform;
+    -webkit-mask-image: linear-gradient(to bottom, black 0 95%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0 95%, transparent 100%);
   }
 
   .vertical-scroll-track {
-    display: flex;
-    flex-direction: column;
-    animation-name: scroll-up;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+    transform: translate3d(0, 0, 0);
     will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+    animation: scrollAnimation linear infinite;
+    animation-play-state: running;
   }
 
-  @keyframes scroll-up {
+  @keyframes scrollAnimation {
     0% {
-      transform: translateY(0%);
+      transform: translate3d(0, 0, 0);
     }
-
-    100% {
-      transform: translateY(-50%);
+    95%, 100% {
+      transform: translate3d(0, calc(-50% + 2rem), 0);
     }
   }
 
   .vertical-scroll-track-reset {
     display: flex;
     flex-direction: column;
-    animation-name: scroll-up-reset;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-fill-mode: forwards;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+    animation: scroll-up-reset linear infinite;
   }
 
   @keyframes scroll-up-reset {
     0% {
-      transform: translateY(3%);
+      transform: translate3d(0, 3%, 0);
     }
-
     100% {
-      transform: translateY(-100%);
+      transform: translate3d(0, -100%, 0);
     }
   }
 }

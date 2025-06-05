@@ -46,7 +46,7 @@ export function HeaderWithClock({
             "flex justify-between items-center m-3",
             className
         )}>
-            <h1 className="text-4xl font-semibold">{title}</h1>
+            <h1 className="text-4xl">{title}</h1>
             <time className="text-3xl" dateTime={currentTime.toISOString()}>
                 {formattedDateTime}
             </time>
