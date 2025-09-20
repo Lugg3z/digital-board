@@ -22,18 +22,15 @@ app.get('/', (req, res) => {
     <title>Update your Digital Board</title>
     <link rel="stylesheet" href="/style.css">
   </head>
-  <body class="dark">
-    <h2>Edit Info Board Message</h2>
+  <body>
+    <h2>Edit Digital Board Message</h2>
     <form action="/update" method="post">
       <label for="header">Header:</label>
       <input type="text" id="header" name="header" value="${data.header || ''}">
 
       <label for="body">Body:</label>
       <textarea id="body" name="body" rows="5" cols="40">${data.body || ''}</textarea>
-
-      <label for="footer">Footer:</label>
-      <input type="text" id="footer" name="footer" value="${data.footer || ''}">
-
+      
       <button type="submit">Update</button>
     </form>
   </body>

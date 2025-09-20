@@ -28,27 +28,41 @@ export function SBahnCard({
     duration
 }: SBahnCardProps) {
     const [arrivals, setArrivals] = useState<Arrival[] | null>(null);
+    const [pendingArrivals, setPendingArrivals] = useState<Arrival[] | null>(null);
     const [animationDuration, setAnimationDuration] = useState("60s");
+    const [shouldAnimate, setShouldAnimate] = useState(false);
+    const [isAnimating, setIsAnimating] = useState(false);
     const trackRef = useRef<HTMLDivElement>(null);
     const wrapperRef = useRef<HTMLDivElement>(null);
-    const [shouldAnimate, setShouldAnimate] = useState(false);
 
     // Fetch arrival data at regular intervals
     useEffect(() => {
         const fetchData = async () => {
             try {
                 const data = await sbahnApiCall(stopid, duration);
-                setArrivals(data);
+                if (!isAnimating) {
+                    setArrivals(data);
+                } else {
+                    setPendingArrivals(data);
+                }
             } catch (error) {
                 console.error("Fehler beim Laden der SBahn-Daten:", error);
                 setArrivals(null);
+                setPendingArrivals(null);
             }
         };
 
         fetchData();
         const intervalId = setInterval(fetchData, REFRESH_INTERVAL);
         return () => clearInterval(intervalId);
-    }, [stopid, duration]);    // Calculate animation duration based on content height with performance optimizations
+    }, [stopid, duration, isAnimating]);    // Handle animation completion
+    const handleAnimationEnd = () => {
+        setIsAnimating(false);
+        if (pendingArrivals) {
+            setArrivals(pendingArrivals);
+            setPendingArrivals(null);
+        }
+    };    // Calculate animation duration
     useEffect(() => {
         if (!trackRef.current || !wrapperRef.current) return;
 
@@ -65,7 +79,10 @@ export function SBahnCard({
         } else {
             setShouldAnimate(false);
         }
-    }, [arrivals]);// Render empty state
+    }, [arrivals]);// Handle animation start
+    const handleAnimationStart = () => {
+        setIsAnimating(true);
+    };    // Render empty state
     if (!arrivals || arrivals.length === 0) {
         return (
             <Card className={className}>
@@ -118,6 +135,8 @@ export function SBahnCard({
                         animationDuration,
                         willChange: shouldAnimate ? 'transform' : 'auto',
                     }}
+                    onAnimationStart={handleAnimationStart}
+                    onAnimationEnd={handleAnimationEnd}
                 >
                     <CardContent>
                         {filteredGroupedArrivals.map(([destination, arrivals], index) => (
