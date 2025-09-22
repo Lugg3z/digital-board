@@ -8,23 +8,10 @@ type NewsFeedProps = {
     className?: string;
 };
 
-const VIEWPORT_SPEED = 70; // Viewport width per second
-
 export default function NewsFeed({ className }: NewsFeedProps) {
     const trackRef = useRef<HTMLDivElement>(null);
     const { news, loading } = useNewsFeed();
     const [duration, setDuration] = useState("60s"); // fallback
-
-    // Calculate animation duration based on content width
-    useEffect(() => {
-        if (!trackRef.current) return;
-        
-        const viewportWidth = window.innerWidth;
-        const contentWidth = trackRef.current.scrollWidth / 2;
-        const durationInSeconds = (contentWidth / viewportWidth) * VIEWPORT_SPEED;
-        
-        setDuration(`${durationInSeconds}s`);
-    }, [news]);
 
     useEffect(() => {
         if (trackRef.current) {
@@ -44,7 +31,7 @@ export default function NewsFeed({ className }: NewsFeedProps) {
         );
     }
 
-    const displayItems = [...news, ...news]; // dupliziert für Endlos-Loop    const displayItems = [...news, ...news]; // duplicate for infinite loop
+    const displayItems = [...news, ...news];
 
     return (
         <div className={`${className} scroll-wrapper h-full`}>
