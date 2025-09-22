@@ -19,7 +19,7 @@ export default function Home() {
         <UbahnCard rbl="4428" count={5} fallBackName="Hietzing U4" fallBackRichtung="HÜTTELDORF" className="row-span-4 col-span-2" />
         <UbahnCard rbl="4409" count={5} fallBackName="Hietzing U4" fallBackRichtung="HEILIGENSTADT" className="row-span-4 col-span-2" />
         <TrafficCard className="row-span-9 col-span-5"/>
-        <SBahnCard stopid="1291502" duration={120} fallBackName="Penzing S-Bahn" filter="" className="row-span-6 col-span-3"/>
+        <SBahnCard stopid="1291502" fetchDuration={30} fallBackName="Penzing S-Bahn" filter="" className="row-span-6 col-span-3"/>
         <UserNachricht className="row-span-5 col-span-4"/>
         <div className="row-span-3 col-span-12 flex flex-col">
           <Separator className="mb-2 -mt-2" />

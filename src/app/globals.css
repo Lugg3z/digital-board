@@ -178,10 +178,6 @@ html {
     animation-play-state: running;
   }
 
-  .scroll-track:hover {
-    animation-play-state: paused;
-  }
-
   @keyframes scroll-left {
     from {
       transform: translate3d(0, 0, 0);
@@ -212,40 +208,12 @@ html {
     animation-play-state: running;
   }
 
-  .vertical-scroll-track:hover {
-    animation-play-state: paused;
-  }
-
   @keyframes scrollAnimation {
     from {
       transform: translate3d(0, 0, 0);
     }
-    95%, to {
-      transform: translate3d(0, calc(-50% + 2rem), 0);
-    }
-  }
-
-  .vertical-scroll-track-reset {
-    display: flex;
-    flex-direction: column;
-    transform-style: preserve-3d;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
-    backface-visibility: hidden;
-    contain: content;
-    animation: scroll-up-reset 30s linear infinite;
-  }
-
-  .vertical-scroll-track-reset:hover {
-    animation-play-state: paused;
-  }
-
-  @keyframes scroll-up-reset {
-    from {
-      transform: translate3d(0, 3%, 0);
-    }
     to {
-      transform: translate3d(0, -100%, 0);
+      transform: translate3d(0, -50%, 0);
     }
   }
 }

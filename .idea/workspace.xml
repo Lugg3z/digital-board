@@ -5,17 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="636fe316-35a6-4147-a780-b42f6b03b90b" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/editable.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/editable.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/custom/news/NewsFeed.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/custom/news/NewsFeed.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/custom/sbahn/SBahnArrival.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/custom/sbahn/SBahnArrival.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/server-action/news-api-call.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/server-action/news-api-call.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useSbahnArrivals.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/custom/sbahn/SBahnCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/custom/sbahn/SBahnCard.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -78,7 +84,7 @@
       <workItem from="1758390497249" duration="2238000" />
       <workItem from="1758467093164" duration="10000" />
       <workItem from="1758534390918" duration="95000" />
-      <workItem from="1758534496767" duration="3428000" />
+      <workItem from="1758534496767" duration="6758000" />
     </task>
     <servers />
   </component>
